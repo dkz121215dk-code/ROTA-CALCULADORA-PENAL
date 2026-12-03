@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ROTA Dallas RP • Calculadora Penal</title>
+<style>
+:root{--bg:#15151d;--panel:#20202b;--field:#191923;--line:#30303d;--muted:#9999a9;--text:#f2f2f7;--blue:#269bd8;--blue2:#1879b5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px Inter,system-ui,Segoe UI,sans-serif}
+header{height:66px;background:#191922;border-bottom:1px solid #30303a;display:flex;align-items:center;padding:0 max(22px,calc((100% - 1120px)/2));gap:12px}
+.logo{background:linear-gradient(135deg,#35b5f2,#176d9e);width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-weight:900}
+.brand{font-weight:800;letter-spacing:.08em}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:.16em;margin-top:3px}
+main{max-width:1120px;margin:32px auto;padding:0 20px}.intro{display:flex;justify-content:space-between;gap:15px;align-items:start;margin-bottom:20px}
+.kicker{color:#5abef1;font-size:10px;font-weight:800;letter-spacing:.18em}.intro h1{font-size:25px;margin:6px 0}.intro p{color:var(--muted);margin:0;font-size:13px}
+.card{background:linear-gradient(145deg,#20202b,#1c1c26);border:1px solid var(--line);border-radius:11px;padding:17px;margin-bottom:12px}
+h2{font-size:12px;margin:0 0 14px;color:#dedee8;display:flex;align-items:center;gap:9px}.num{background:#20394a;color:#71cafa;border-radius:6px;padding:5px 7px;font-size:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.full{grid-column:1/-1}.field label{display:block;color:#a0a0af;font-size:11px;margin-bottom:6px}
+input,select,textarea{width:100%;border:1px solid #343442;background:var(--field);color:var(--text);border-radius:7px;padding:11px;font:inherit;outline:none;min-height:41px}
+input:focus,select:focus,textarea:focus{border-color:#269bd8}textarea{min-height:90px;resize:vertical}
+.row{display:flex;gap:8px}.row input{flex:1}.btn{background:#292936;color:#eee;border:1px solid #414151;border-radius:7px;padding:10px 13px;cursor:pointer;font-weight:650;font-size:12px}.btn.primary{background:linear-gradient(135deg,#269bd8,#2077ad);border-color:#269bd8}.btn:hover{filter:brightness(1.12)}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}.chip{background:#292936;border:1px solid #3a3a49;border-radius:6px;padding:6px 9px;font-size:11px}.chip button{background:none;border:0;color:#bbb;cursor:pointer}
+.article-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.article-select{position:relative}.article-select select{border-color:#269bd8}.article-list{display:grid;gap:7px;margin-top:12px}.article{display:grid;grid-template-columns:minmax(0,1fr) 90px 112px 28px;gap:8px;align-items:center;background:#191923;border:1px solid #30303d;border-radius:7px;padding:9px}.article strong{font-size:12px}.article small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.article input{padding:7px;min-height:34px}.remove{border:0;background:none;color:#e17b88;font-size:19px;cursor:pointer}
+.hint{color:var(--muted);font-size:10px;margin-top:7px}.check{display:flex;align-items:center;gap:8px;color:#aaa;font-size:11px;margin-top:12px}.check input{width:15px;min-height:15px;accent-color:var(--blue)}
+.reductions{display:grid;grid-template-columns:1fr 1fr;gap:18px}.range-head{display:flex;justify-content:space-between;color:#aaa;font-size:11px;margin-bottom:8px}.range-head b{color:#fff}input[type=range]{padding:0;accent-color:var(--blue);min-height:auto}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:16px}.stat{background:#191923;border:1px solid #30303d;border-radius:8px;padding:12px}.stat span{display:block;color:var(--muted);font-size:10px;margin-bottom:6px}.stat strong{font-size:19px}.blue{color:#6ac8f7}.green{color:#66d4ad}
+.actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:16px}.notice{font-size:10px;color:#858594;line-height:1.5;margin-top:12px}
+#feedback{font-size:12px;margin-top:10px;color:#7bd7b4;min-height:16px}
+.modal{display:none;position:fixed;inset:0;background:#000b;z-index:5;place-items:center;padding:16px}.modal-box{width:min(500px,100%);background:#20202b;border:1px solid #444;border-radius:12px;padding:18px}.modal-box h3{margin:0 0 14px}
+@media(max-width:650px){main{padding:0 12px;margin-top:22px}.grid,.reductions{grid-template-columns:1fr}.full{grid-column:auto}.stats{grid-template-columns:1fr}.article{grid-template-columns:minmax(0,1fr) 65px 82px 22px}.intro{display:block}.article-head{align-items:flex-start}.card{padding:13px}}
+@media print{header,.actions,.btn,.notice{display:none!important}body{background:white;color:#111}.card,.stat,.article{background:white;color:#111;border-color:#ccc}.field label,.hint,.stat span{color:#555}input,select,textarea{background:white;color:#111}}
+</style></head>
+<body>
+<header><div class="logo">R</div><div class="brand">ROTA DALLAS RP<small>DEPARTAMENTO DE OPERAÇÕES · SISTEMA PENAL</small></div></header>
+<main>
+<div class="intro"><div><div class="kicker">ROTA · REGISTRO DE OCORRÊNCIA</div><h1>Ficha para prisão</h1><p>Preencha os dados abaixo para registrar a prisão do cidadão.</p></div></div>
+<section class="card"><h2><span class="num">01</span> Identificação da ocorrência</h2><div class="grid">
+<div class="field"><label>Oficial responsável</label><input id="responsavel" placeholder="Nome do oficial"></div>
+<div class="field"><label>Data e hora</label><input id="data" type="datetime-local"></div>
+<div class="field full"><label>Oficiais envolvidos</label><div class="row"><input id="oficialNovo" placeholder="Nome do oficial"><button class="btn" onclick="addChip('oficiais','oficialNovo')">Adicionar</button></div><div id="oficiais" class="chips"></div></div>
+<div class="field full"><label>Suspeitos</label><div class="row"><input id="suspeitoNovo" placeholder="Nome do suspeito"><button class="btn" onclick="addChip('suspeitos','suspeitoNovo')">Adicionar</button></div><div id="suspeitos" class="chips"></div></div>
+</div></section>
+<section class="card"><div class="article-head"><h2><span class="num">02</span> Artigos</h2><button class="btn" onclick="openModal()">＋ Cadastrar artigo</button></div>
+<div class="field article-select"><label>Selecione os artigos aplicáveis</label><select id="articleSelect"><option value="">Nenhum artigo selecionado</option></select></div>
+<div id="articleList" class="article-list"></div>
+<div class="hint">Valores iniciais inseridos conforme a imagem enviada. Você pode ajustar os valores na ficha ou cadastrar novos artigos.</div>
+<label class="check"><input id="zeroBail" type="checkbox"> $0 de fiança (isentar fiança)</label>
+</section>
+<section class="card"><h2><span class="num">03</span> Reduções</h2><div class="reductions">
+<div><div class="range-head"><span>Tempo de prisão</span><b id="timePct">0%</b></div><input id="timeReduction" type="range" min="0" max="100" value="0"><div class="hint" id="timeResult">0 meses de prisão pós redução</div></div>
+<div><div class="range-head"><span>Multas</span><b id="finePct">0%</b></div><input id="fineReduction" type="range" min="0" max="100" value="0"><div class="hint" id="fineResult">$0 em multas pós redução</div></div>
+</div><div class="stats"><div class="stat"><span>Tempo total de prisão</span><strong class="blue" id="monthsTotal">0 meses</strong></div><div class="stat"><span>Multa total</span><strong id="fineTotal">$0</strong></div><div class="stat"><span>Fiança</span><strong class="green" id="bailTotal">$0</strong></div></div></section>
+<section class="card"><h2><span class="num">04</span> Boletim e descrição</h2><div class="grid">
+<div class="field full"><label>Boletim relacionado</label><input id="boletim" placeholder="Número do boletim (opcional)"></div>
+<div class="field full"><label>Descrição detalhada</label><textarea id="descricao" placeholder="Descreva o que aconteceu..."></textarea></div>
+<div class="field full"><label>Observações</label><textarea id="observacoes" placeholder="Informações adicionais..."></textarea></div>
+</div>
+<div class="field full" style="margin-top:14px"><label for="evidencias">Anexar imagens / evidências</label><input id="evidencias" type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple><div class="hint">Você pode anexar até 4 imagens. Limite total de 4 MB por envio (compatível com a hospedagem).</div><div id="imagePreview" class="chips"></div></div>
+<div class="actions"><button class="btn" onclick="window.print()">Imprimir / PDF</button><button class="btn" onclick="copyReport()">Copiar registro</button><button class="btn primary" id="sendBtn" onclick="sendDiscord()">Enviar para o Discord</button></div><div id="feedback"></div>
+<p class="notice">Calculadora para roleplay. Confirme se os artigos e valores correspondem ao regulamento vigente da Dallas RP. O envio ao Discord usa um servidor local para manter a URL secreta do webhook fora do navegador.</p></section>
+</main>
+<div class="modal" id="modal"><div class="modal-box"><h3>Cadastrar artigo</h3><div class="field"><label>Nome do artigo</label><input id="newTitle" placeholder="Nome / descrição"></div><div class="grid"><div class="field"><label>Meses</label><input id="newMonths" type="number" min="0" value="0"></div><div class="field"><label>Multa ($)</label><input id="newFine" type="number" min="0" step=".01" value="0"></div></div><div class="actions"><button class="btn" onclick="closeModal()">Cancelar</button><button class="btn primary" onclick="saveArticle()">Salvar artigo</button></div></div></div>
+<script>
+const $=id=>document.getElementById(id);
+let catalog=[
+{title:'Artigo 5 - Tentativa de Homicídio',months:20,fine:4812.5},
+{title:'Artigo 5.1 - Tentativa de Homicídio a Polícia',months:29,fine:7218.75},
+{title:'Artigo 6 - Homicídio Culposo',months:38,fine:12031.25},
+{title:'Artigo 6.1 - Homicídio Culposo a Polícia',months:57,fine:24062.5},
+{title:'Artigo 7 - Homicídio Doloso',months:20,fine:625},
+{title:'Artigo 8 - Homicídio Doloso a Polícia',months:29,fine:750},
+{title:'Artigo 9 - Omissão de Socorro',months:8,fine:4812.5},
+{title:'Artigo 10 - Lesão Corporal',months:20,fine:4812.5},
+{title:'11'+' - '+'Sequestro',months:38,fine:24062.5},
+{title:'12'+' - '+'Assédio moral',months:20,fine:4812.5},
+{title:'13'+' - '+'Calúnia, injúria ou difamação',months:20,fine:2406.5},
+{title:'14'+' - '+'Invasão de propriedade',months:20,fine:4812.5},
+{title:'15'+' - '+'Perturbação de sossego alheio',months:20,fine:4812.5},
+{title:'16'+' - '+'Ameaça',months:20,fine:4812.5},
+{title:'17'+' - '+'Extorsão',months:20,fine:4812.5},
+{title:'18'+' - '+'Agressão a funcionário público',months:20,fine:4812.5},
+{title:'19'+' - '+'Falsidade ideológica',months:20,fine:4812.5},
+{title:'20'+' - '+'Prevaricação',months:20,fine:4812.5},
+{title:'21'+' - '+'Abuso de autoridade',months:20,fine:4812.5},
+{title:'22'+' - '+'Falsa comunicação de crime',months:12,fine:4812.5},
+{title:'23'+' - '+'Tentativa de suborno',months:38,fine:4812.5},
+{title:'24'+' - '+'Uso indevido do sistema de emergência',months:20,fine:4812.5},
+{title:'25'+' - '+'Desacato',months:38,fine:24062.5},
+{title:'25.1'+' - '+'Desacato (agravante x1)',months:38,fine:4812.5},
+{title:'25.2'+' - '+'Desacato (agravante x2)',months:38,fine:4812.5},
+{title:'26'+' - '+'Desobediência',months:20,fine:2406.25},
+{title:'26.1'+' - '+'Desobediência (agravante x1)',months:20,fine:2406.25},
+{title:'26.2'+' - '+'Desobediência (agravante x2)',months:20,fine:2406.25},
+{title:'27'+' - '+'Obstrução de justiça',months:30,fine:4812.5},
+{title:'28'+' - '+'Obstrução de provas',months:30,fine:4812.5},
+{title:'29'+' - '+'Resistência à prisão',months:30,fine:4812.5},
+{title:'30'+' - '+'Dano ao patrimônio público',months:20,fine:4812.5},
+{title:'31'+' - '+'Atentado ao pudor',months:27,fine:4812.5},
+{title:'32'+' - '+'Associação criminosa',months:30,fine:7218.75},
+{title:'33'+' - '+'Apologia ao crime',months:20,fine:4812.5},
+{title:'34'+' - '+'Roubo de veículo',months:42,fine:9625.0},
+{title:'35'+' - '+'Uso de máscara',months:5,fine:2406.25},
+{title:'36'+' - '+'Tentativa de fuga',months:35,fine:9625.0},
+{title:'37'+' - '+'Posse de arma',months:39,fine:12031.25},
+{title:'38'+' - '+'Posse de munição',months:30,fine:12031.25},
+{title:'39'+' - '+'Tráfico de drogas (6 unidades ou mais)',months:42,fine:9625.0},
+{title:'40'+' - '+'Posse de drogas (6 unidades ou menos)',months:15,fine:7218.75},
+{title:'41'+' - '+'Formação de quadrilha',months:36,fine:9625.0},
+{title:'42'+' - '+'Uso de equipamentos balísticos',months:20,fine:12500.0},
+{title:'43'+' - '+'Placa clonada',months:17,fine:2750.0},
+{title:'44'+' - '+'Assalto a caixa eletrônico',months:38,fine:9625.0},
+{title:'45'+' - '+'Assalto a registradora',months:42,fine:9625.0},
+{title:'46'+' - '+'Assalto a carro-forte',months:42,fine:12500.0},
+{title:'47'+' - '+'Porte de itens de uso policial ou itens ilegais',months:32,fine:9625.0},
+{title:'48'+' - '+'Posse de dinheiro sujo',months:27,fine:7150.0}
+],selected=[];
+const money=n=>'$'+Number(n||0).toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:2});
+let now=new Date();now.setMinutes(now.getMinutes()-now.getTimezoneOffset());$('data').value=now.toISOString().slice(0,16);
+function addChip(box,input){let v=$(input).value.trim();if(!v)return;let s=document.createElement('span');s.className='chip';s.append(document.createTextNode(v+' '));let b=document.createElement('button');b.textContent='×';b.onclick=()=>s.remove();s.append(b);$(box).append(s);$(input).value=''}
+function renderCatalog(){let s=$('articleSelect');s.innerHTML='<option value="">Nenhum artigo selecionado</option>';catalog.forEach((a,i)=>{let o=document.createElement('option');o.value=i;o.textContent=`${a.title} (${a.months} meses e ${money(a.fine)})`;s.append(o)})}
+function renderSelected(){let root=$('articleList');root.innerHTML='';selected.forEach((a,i)=>{let row=document.createElement('div');row.className='article';let d=document.createElement('div'),strong=document.createElement('strong');strong.textContent=a.title;d.append(strong);let m=document.createElement('input');m.type='number';m.min='0';m.title='Meses';m.value=a.months;m.oninput=()=>{a.months=+m.value||0;calc()};let f=document.createElement('input');f.type='number';f.min='0';f.step='.01';f.title='Multa';f.value=a.fine;f.oninput=()=>{a.fine=+f.value||0;calc()};let x=document.createElement('button');x.className='remove';x.textContent='×';x.onclick=()=>{selected.splice(i,1);renderSelected();calc()};row.append(d,m,f,x);root.append(row)})}
+$('articleSelect').onchange=()=>{let i=$('articleSelect').value;if(i==='')return;let a=catalog[+i];if(!selected.some(x=>x.title===a.title))selected.push({...a});$('articleSelect').value='';renderSelected();calc()};
+function calc(){let m=selected.reduce((s,a)=>s+a.months,0),f=selected.reduce((s,a)=>s+a.fine,0),tr=+$('timeReduction').value,fr=+$('fineReduction').value;m*=1-tr/100;f*=1-fr/100;$('timePct').textContent=tr+'%';$('finePct').textContent=fr+'%';$('timeResult').textContent=m.toLocaleString('pt-BR',{maximumFractionDigits:2})+' meses de prisão pós redução';$('fineResult').textContent=money(f)+' em multas pós redução';$('monthsTotal').textContent=m.toLocaleString('pt-BR',{maximumFractionDigits:2})+' meses';$('fineTotal').textContent=money(f);$('bailTotal').textContent=$('zeroBail').checked?'$0':money(f)}
+$('timeReduction').oninput=calc;$('fineReduction').oninput=calc;$('zeroBail').onchange=calc;
+function chips(id){return [...$(id).querySelectorAll('.chip')].map(x=>x.firstChild.textContent.trim())}
+let attachedImages=[];
+$('evidencias').addEventListener('change',()=>{const files=[...$('evidencias').files];if(files.length>4){$('feedback').textContent='Selecione no máximo 4 imagens.';$('evidencias').value='';return}const total=files.reduce((n,f)=>n+f.size,0);if(total>4*1024*1024){$('feedback').textContent='As imagens ultrapassam o limite total de 4 MB.';$('evidencias').value='';return}if(files.some(f=>!['image/jpeg','image/png','image/webp','image/gif'].includes(f.type))){$('feedback').textContent='Formato não permitido. Use JPG, PNG, WEBP ou GIF.';$('evidencias').value='';return}attachedImages=files;$('imagePreview').innerHTML='';files.forEach((f,i)=>{const chip=document.createElement('span');chip.className='chip';chip.textContent=`${f.name} (${(f.size/1024).toFixed(0)} KB)`;$('imagePreview').append(chip)});$('feedback').textContent=files.length?`${files.length} imagem(ns) pronta(s) para anexar.`:''});
+function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve({name:file.name,type:file.type,data:String(reader.result).split(',')[1]});reader.onerror=reject;reader.readAsDataURL(file)})}
+
+function payload(){let tr=+$('timeReduction').value,fr=+$('fineReduction').value,baseM=selected.reduce((s,a)=>s+a.months,0),baseF=selected.reduce((s,a)=>s+a.fine,0);return {responsavel:$('responsavel').value,data:$('data').value,oficiais:chips('oficiais'),suspeitos:chips('suspeitos'),artigos:selected.map(a=>({...a})),reducaoTempo:tr,reducaoMulta:fr,mesesFinais:baseM*(1-tr/100),multaFinal:baseF*(1-fr/100),fianca:$('zeroBail').checked?0:baseF*(1-fr/100),boletim:$('boletim').value,descricao:$('descricao').value,observacoes:$('observacoes').value,zeroBail:$('zeroBail').checked}}
+function report(){let p=payload();return `FICHA PARA PRISÃO — ROTA DALLAS RP\nOficial: ${p.responsavel}\nData: ${p.data}\nOficiais: ${p.oficiais.join(', ')||'Não informado'}\nSuspeitos: ${p.suspeitos.join(', ')||'Não informado'}\n\nARTIGOS:\n${p.artigos.map(a=>`• ${a.title} — ${a.months} meses — ${money(a.fine)}`).join('\n')||'Nenhum'}\n\nRedução prisão: ${p.reducaoTempo}%\nRedução multa: ${p.reducaoMulta}%\nPena final: ${p.mesesFinais} meses\nMulta final: ${money(p.multaFinal)}\nFiança: ${money(p.fianca)}${p.zeroBail?' (isenta)':''}\nBoletim: ${p.boletim||'Não informado'}\n\nDescrição:\n${p.descricao||'Não informada'}\n\nObservações:\n${p.observacoes||'Nenhuma'}`}
+async function copyReport(){try{await navigator.clipboard.writeText(report());$('feedback').textContent='Registro copiado.'}catch(e){$('feedback').textContent='Não foi possível copiar automaticamente.'}}
+async function sendDiscord(){let p=payload();if(!p.responsavel.trim()||!p.suspeitos.length||!p.artigos.length){$('feedback').textContent='Preencha o oficial, adicione ao menos um suspeito e selecione um artigo.';return}
+let btn=$('sendBtn');btn.disabled=true;btn.textContent='Enviando...';$('feedback').textContent='';
+try{p.imagens=await Promise.all(attachedImages.map(fileToBase64));const r=await fetch('/api/prison',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(p)});const raw=await r.text();let data={};if(raw.trim()){try{data=JSON.parse(raw)}catch{throw new Error(`Resposta inválida do servidor (HTTP ${r.status}): ${raw.slice(0,180)}`)}}if(!r.ok)throw new Error(data.error||`Falha no envio (HTTP ${r.status})`);if(!data.ok)throw new Error(data.error||'O servidor não confirmou o envio.');$('feedback').textContent='✓ Registro e evidências enviados ao canal do Discord!'}catch(e){$('feedback').textContent='Erro: '+e.message}finally{btn.disabled=false;btn.textContent='Enviar para o Discord'}}
+function openModal(){$('modal').style.display='grid'}function closeModal(){$('modal').style.display='none'}
+function saveArticle(){let title=$('newTitle').value.trim();if(!title)return alert('Digite o nome do artigo.');catalog.push({title,months:+$('newMonths').value||0,fine:+$('newFine').value||0});renderCatalog();$('newTitle').value='';$('newMonths').value=0;$('newFine').value=0;closeModal()}
+renderCatalog();calc();
+</script></body></html>
