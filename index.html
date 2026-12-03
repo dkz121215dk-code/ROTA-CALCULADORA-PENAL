@@ -4,29 +4,27 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ROTA Dallas RP • Calculadora Penal</title>
 <style>
-:root{--bg:#15151d;--panel:#20202b;--field:#191923;--line:#30303d;--muted:#9999a9;--text:#f2f2f7;--blue:#269bd8;--blue2:#1879b5}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px Inter,system-ui,Segoe UI,sans-serif}
-header{height:66px;background:#191922;border-bottom:1px solid #30303a;display:flex;align-items:center;padding:0 max(22px,calc((100% - 1120px)/2));gap:12px}
-.logo{background:linear-gradient(135deg,#35b5f2,#176d9e);width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-weight:900}
-.brand{font-weight:800;letter-spacing:.08em}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:.16em;margin-top:3px}
-main{max-width:1120px;margin:32px auto;padding:0 20px}.intro{display:flex;justify-content:space-between;gap:15px;align-items:start;margin-bottom:20px}
-.kicker{color:#5abef1;font-size:10px;font-weight:800;letter-spacing:.18em}.intro h1{font-size:25px;margin:6px 0}.intro p{color:var(--muted);margin:0;font-size:13px}
-.card{background:linear-gradient(145deg,#20202b,#1c1c26);border:1px solid var(--line);border-radius:11px;padding:17px;margin-bottom:12px}
-h2{font-size:12px;margin:0 0 14px;color:#dedee8;display:flex;align-items:center;gap:9px}.num{background:#20394a;color:#71cafa;border-radius:6px;padding:5px 7px;font-size:10px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.full{grid-column:1/-1}.field label{display:block;color:#a0a0af;font-size:11px;margin-bottom:6px}
-input,select,textarea{width:100%;border:1px solid #343442;background:var(--field);color:var(--text);border-radius:7px;padding:11px;font:inherit;outline:none;min-height:41px}
-input:focus,select:focus,textarea:focus{border-color:#269bd8}textarea{min-height:90px;resize:vertical}
-.row{display:flex;gap:8px}.row input{flex:1}.btn{background:#292936;color:#eee;border:1px solid #414151;border-radius:7px;padding:10px 13px;cursor:pointer;font-weight:650;font-size:12px}.btn.primary{background:linear-gradient(135deg,#269bd8,#2077ad);border-color:#269bd8}.btn:hover{filter:brightness(1.12)}
-.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}.chip{background:#292936;border:1px solid #3a3a49;border-radius:6px;padding:6px 9px;font-size:11px}.chip button{background:none;border:0;color:#bbb;cursor:pointer}
-.article-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.article-select{position:relative}.article-select select{border-color:#269bd8}.article-list{display:grid;gap:7px;margin-top:12px}.article{display:grid;grid-template-columns:minmax(0,1fr) 90px 112px 28px;gap:8px;align-items:center;background:#191923;border:1px solid #30303d;border-radius:7px;padding:9px}.article strong{font-size:12px}.article small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.article input{padding:7px;min-height:34px}.remove{border:0;background:none;color:#e17b88;font-size:19px;cursor:pointer}
-.hint{color:var(--muted);font-size:10px;margin-top:7px}.check{display:flex;align-items:center;gap:8px;color:#aaa;font-size:11px;margin-top:12px}.check input{width:15px;min-height:15px;accent-color:var(--blue)}
-.reductions{display:grid;grid-template-columns:1fr 1fr;gap:18px}.range-head{display:flex;justify-content:space-between;color:#aaa;font-size:11px;margin-bottom:8px}.range-head b{color:#fff}input[type=range]{padding:0;accent-color:var(--blue);min-height:auto}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:16px}.stat{background:#191923;border:1px solid #30303d;border-radius:8px;padding:12px}.stat span{display:block;color:var(--muted);font-size:10px;margin-bottom:6px}.stat strong{font-size:19px}.blue{color:#6ac8f7}.green{color:#66d4ad}
-.actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:16px}.notice{font-size:10px;color:#858594;line-height:1.5;margin-top:12px}
-#feedback{font-size:12px;margin-top:10px;color:#7bd7b4;min-height:16px}
-.modal{display:none;position:fixed;inset:0;background:#000b;z-index:5;place-items:center;padding:16px}.modal-box{width:min(500px,100%);background:#20202b;border:1px solid #444;border-radius:12px;padding:18px}.modal-box h3{margin:0 0 14px}
-@media(max-width:650px){main{padding:0 12px;margin-top:22px}.grid,.reductions{grid-template-columns:1fr}.full{grid-column:auto}.stats{grid-template-columns:1fr}.article{grid-template-columns:minmax(0,1fr) 65px 82px 22px}.intro{display:block}.article-head{align-items:flex-start}.card{padding:13px}}
-@media print{header,.actions,.btn,.notice{display:none!important}body{background:white;color:#111}.card,.stat,.article{background:white;color:#111;border-color:#ccc}.field label,.hint,.stat span{color:#555}input,select,textarea{background:white;color:#111}}
+:root{color-scheme:dark;--bg:#0b0d12;--panel:#141821;--panel2:#191f2a;--field:#0e131b;--line:#293241;--muted:#929dad;--text:#f4f6fa;--accent:#d83242;--accent2:#a91f31;--accent-soft:rgba(216,50,66,.13);--blue:#d94a56;--green:#64d6a5;--shadow:0 18px 50px rgba(0,0,0,.24)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 0%,rgba(216,50,66,.10),transparent 34%),radial-gradient(ellipse at 90% 12%,rgba(75,92,120,.12),transparent 30%),var(--bg);color:var(--text);font:14px Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+header{height:76px;background:rgba(12,15,21,.88);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.07);display:flex;align-items:center;padding:0 max(22px,calc((100% - 1120px)/2));gap:13px;position:sticky;top:0;z-index:4}
+.logo{background:linear-gradient(145deg,#ef5965,#9f1e2d);width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:950;font-size:19px;box-shadow:0 8px 24px rgba(216,50,66,.25);color:white}
+.brand{font-weight:850;letter-spacing:.11em;font-size:13px}.brand small{display:block;color:#8f99a8;font-size:9px;letter-spacing:.17em;margin-top:3px;font-weight:650}
+main{max-width:1120px;margin:38px auto 70px;padding:0 22px}.intro{display:flex;justify-content:space-between;gap:15px;align-items:center;margin-bottom:23px;padding:25px 26px;border:1px solid rgba(255,255,255,.08);border-radius:17px;background:linear-gradient(120deg,rgba(216,50,66,.13),rgba(22,28,38,.92) 48%,rgba(22,28,38,.75));box-shadow:var(--shadow);position:relative;overflow:hidden}.intro:after{content:"RD";position:absolute;right:25px;top:50%;transform:translateY(-50%);font-size:92px;font-weight:950;letter-spacing:-.1em;color:rgba(255,255,255,.035);pointer-events:none}.kicker{color:#f06a75;font-size:10px;font-weight:850;letter-spacing:.2em}.intro h1{font-size:clamp(25px,4vw,34px);line-height:1.15;margin:7px 0 8px;letter-spacing:-.035em}.intro p{color:#aab3c0;margin:0;font-size:13px}
+.card{background:linear-gradient(145deg,rgba(24,30,41,.97),rgba(17,22,31,.98));border:1px solid var(--line);border-radius:15px;padding:21px;margin-bottom:15px;box-shadow:0 12px 32px rgba(0,0,0,.13);transition:border-color .2s,transform .2s}.card:hover{border-color:#3a4658}
+h2{font-size:12px;font-weight:850;letter-spacing:.09em;text-transform:uppercase;margin:0 0 17px;color:#e7eaf0;display:flex;align-items:center;gap:10px}.num{background:var(--accent-soft);color:#ff8790;border:1px solid rgba(216,50,66,.25);border-radius:7px;padding:5px 8px;font-size:10px;letter-spacing:.08em}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.full{grid-column:1/-1}.field label{display:block;color:#b4bdca;font-size:11px;font-weight:700;margin-bottom:7px;letter-spacing:.025em}
+input,select,textarea{width:100%;border:1px solid #303b4b;background:var(--field);color:var(--text);border-radius:9px;padding:12px 13px;font:inherit;outline:none;min-height:44px;transition:border-color .18s,box-shadow .18s,background .18s}input::placeholder,textarea::placeholder{color:#667181}input:focus,select:focus,textarea:focus{border-color:#e14b58;box-shadow:0 0 0 3px rgba(216,50,66,.13);background:#111722}textarea{min-height:105px;resize:vertical}
+.row{display:flex;gap:9px}.row input{flex:1;min-width:0}.btn{background:#222b38;color:#e9edf3;border:1px solid #3b4657;border-radius:9px;padding:11px 15px;cursor:pointer;font-weight:750;font-size:11px;letter-spacing:.025em;transition:transform .16s,filter .16s,border-color .16s}.btn:hover{filter:brightness(1.15);transform:translateY(-1px);border-color:#647187}.btn:active{transform:translateY(0)}.btn:disabled{opacity:.55;cursor:wait;transform:none}.btn.primary{background:linear-gradient(135deg,#e14b58,#a91f31);border-color:#e14b58;color:white;box-shadow:0 7px 18px rgba(216,50,66,.2)}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.chip{background:#222b38;border:1px solid #394557;border-radius:8px;padding:7px 10px;font-size:11px;color:#e2e7ef}.chip button{background:none;border:0;color:#ff8993;cursor:pointer;font-size:15px;margin-left:4px}
+.article-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.article-select select{border-color:#9c3440}.article-list{display:grid;gap:8px;margin-top:13px}.article{display:grid;grid-template-columns:minmax(0,1fr) 90px 112px 28px;gap:9px;align-items:center;background:#101620;border:1px solid #2b3645;border-radius:10px;padding:10px 11px}.article strong{font-size:12px;font-weight:750}.article small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.article input{padding:8px 9px;min-height:36px;font-size:12px}.remove{border:0;background:var(--accent-soft);color:#ff8993;border-radius:7px;width:28px;height:32px;font-size:19px;cursor:pointer}.hint{color:#8490a0;font-size:10px;margin-top:8px;line-height:1.5}.check{display:flex;align-items:center;gap:9px;color:#c0c8d3;font-size:11px;margin-top:15px}.check input{width:16px;height:16px;min-height:16px;accent-color:var(--accent)}
+.reductions{display:grid;grid-template-columns:1fr 1fr;gap:20px}.range-head{display:flex;justify-content:space-between;color:#b6c0cd;font-size:11px;font-weight:700;margin-bottom:9px}.range-head b{color:#fff;background:var(--accent-soft);border:1px solid rgba(216,50,66,.2);border-radius:6px;padding:2px 7px}input[type=range]{padding:0;accent-color:var(--accent);min-height:auto;cursor:pointer;background:transparent;border:0;box-shadow:none}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:20px}.stat{background:linear-gradient(145deg,#111822,#151e2a);border:1px solid #303b4b;border-radius:11px;padding:15px}.stat span{display:block;color:#9ca8b8;font-size:10px;font-weight:700;letter-spacing:.04em;margin-bottom:7px}.stat strong{font-size:clamp(17px,2vw,22px);letter-spacing:-.025em}.blue{color:#ff7782}.green{color:var(--green)}
+.actions{display:flex;gap:9px;justify-content:flex-end;flex-wrap:wrap;margin-top:19px}.notice{font-size:10px;color:#788596;line-height:1.6;margin-top:15px;border-top:1px solid #293342;padding-top:12px}#feedback{font-size:12px;margin-top:12px;color:#79dfb2;min-height:17px;font-weight:650}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(7px);z-index:8;place-items:center;padding:16px}.modal-box{width:min(500px,100%);background:#171e29;border:1px solid #3a4657;border-radius:15px;padding:22px;box-shadow:var(--shadow)}.modal-box h3{margin:0 0 17px;font-size:17px}
+@media(max-width:700px){header{height:68px;padding:0 15px}.brand{font-size:11px}.brand small{font-size:8px}main{padding:0 13px;margin-top:20px}.intro{padding:20px 17px}.intro:after{font-size:65px;right:16px}.grid,.reductions{grid-template-columns:1fr}.full{grid-column:auto}.stats{grid-template-columns:1fr}.article{grid-template-columns:minmax(0,1fr) 65px 82px 25px;gap:6px;padding:8px}.article strong{font-size:11px}.article input{font-size:11px;padding:7px 5px}.article-head{align-items:flex-start}.card{padding:15px}.actions{justify-content:stretch}.actions .btn{flex:1}.row .btn{white-space:nowrap;padding:10px}}
+@media(max-width:390px){.article{grid-template-columns:minmax(0,1fr) 54px 70px 23px}.article input{min-width:0}.btn{padding:10px 11px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+@media print{body{background:white;color:#111}header,.actions,.btn,.notice,.kicker{display:none!important}main{margin:0;max-width:none;padding:0}.intro,.card,.stat,.article{background:white;color:#111;border-color:#ccc;box-shadow:none}.intro:after{display:none}.field label,.hint,.stat span,.range-head{color:#555}input,select,textarea{background:white;color:#111;border-color:#bbb}.num{background:#eee;color:#333}.stat strong,.article strong{color:#111}}
 </style></head>
 <body>
 <header><div class="logo">R</div><div class="brand">ROTA DALLAS RP<small>DEPARTAMENTO DE OPERAÇÕES · SISTEMA PENAL</small></div></header>
@@ -69,54 +67,54 @@ let catalog=[
 {title:'Artigo 8 - Homicídio Doloso a Polícia',months:29,fine:750},
 {title:'Artigo 9 - Omissão de Socorro',months:8,fine:4812.5},
 {title:'Artigo 10 - Lesão Corporal',months:20,fine:4812.5},
-{title:'11'+' - '+'Sequestro',months:38,fine:24062.5},
-{title:'12'+' - '+'Assédio moral',months:20,fine:4812.5},
-{title:'13'+' - '+'Calúnia, injúria ou difamação',months:20,fine:2406.5},
-{title:'14'+' - '+'Invasão de propriedade',months:20,fine:4812.5},
-{title:'15'+' - '+'Perturbação de sossego alheio',months:20,fine:4812.5},
-{title:'16'+' - '+'Ameaça',months:20,fine:4812.5},
-{title:'17'+' - '+'Extorsão',months:20,fine:4812.5},
-{title:'18'+' - '+'Agressão a funcionário público',months:20,fine:4812.5},
-{title:'19'+' - '+'Falsidade ideológica',months:20,fine:4812.5},
-{title:'20'+' - '+'Prevaricação',months:20,fine:4812.5},
-{title:'21'+' - '+'Abuso de autoridade',months:20,fine:4812.5},
-{title:'22'+' - '+'Falsa comunicação de crime',months:12,fine:4812.5},
-{title:'23'+' - '+'Tentativa de suborno',months:38,fine:4812.5},
-{title:'24'+' - '+'Uso indevido do sistema de emergência',months:20,fine:4812.5},
-{title:'25'+' - '+'Desacato',months:38,fine:24062.5},
-{title:'25.1'+' - '+'Desacato (agravante x1)',months:38,fine:4812.5},
-{title:'25.2'+' - '+'Desacato (agravante x2)',months:38,fine:4812.5},
-{title:'26'+' - '+'Desobediência',months:20,fine:2406.25},
-{title:'26.1'+' - '+'Desobediência (agravante x1)',months:20,fine:2406.25},
-{title:'26.2'+' - '+'Desobediência (agravante x2)',months:20,fine:2406.25},
-{title:'27'+' - '+'Obstrução de justiça',months:30,fine:4812.5},
-{title:'28'+' - '+'Obstrução de provas',months:30,fine:4812.5},
-{title:'29'+' - '+'Resistência à prisão',months:30,fine:4812.5},
-{title:'30'+' - '+'Dano ao patrimônio público',months:20,fine:4812.5},
-{title:'31'+' - '+'Atentado ao pudor',months:27,fine:4812.5},
-{title:'32'+' - '+'Associação criminosa',months:30,fine:7218.75},
-{title:'33'+' - '+'Apologia ao crime',months:20,fine:4812.5},
-{title:'34'+' - '+'Roubo de veículo',months:42,fine:9625.0},
-{title:'35'+' - '+'Uso de máscara',months:5,fine:2406.25},
-{title:'36'+' - '+'Tentativa de fuga',months:35,fine:9625.0},
-{title:'37'+' - '+'Posse de arma',months:39,fine:12031.25},
-{title:'38'+' - '+'Posse de munição',months:30,fine:12031.25},
-{title:'39'+' - '+'Tráfico de drogas (6 unidades ou mais)',months:42,fine:9625.0},
-{title:'40'+' - '+'Posse de drogas (6 unidades ou menos)',months:15,fine:7218.75},
-{title:'41'+' - '+'Formação de quadrilha',months:36,fine:9625.0},
-{title:'42'+' - '+'Uso de equipamentos balísticos',months:20,fine:12500.0},
-{title:'43'+' - '+'Placa clonada',months:17,fine:2750.0},
-{title:'44'+' - '+'Assalto a caixa eletrônico',months:38,fine:9625.0},
-{title:'45'+' - '+'Assalto a registradora',months:42,fine:9625.0},
-{title:'46'+' - '+'Assalto a carro-forte',months:42,fine:12500.0},
-{title:'47'+' - '+'Porte de itens de uso policial ou itens ilegais',months:32,fine:9625.0},
-{title:'48'+' - '+'Posse de dinheiro sujo',months:27,fine:7150.0}
+{title:'Artigo 11'+' - '+'Sequestro',months:38,fine:24062.5},
+{title:'Artigo 12'+' - '+'Assédio moral',months:20,fine:4812.5},
+{title:'Artigo 13'+' - '+'Calúnia, injúria ou difamação',months:20,fine:2406.5},
+{title:'Artigo 14'+' - '+'Invasão de propriedade',months:20,fine:4812.5},
+{title:'Artigo 15'+' - '+'Perturbação de sossego alheio',months:20,fine:4812.5},
+{title:'Artigo 16'+' - '+'Ameaça',months:20,fine:4812.5},
+{title:'Artigo 17'+' - '+'Extorsão',months:20,fine:4812.5},
+{title:'Artigo 18'+' - '+'Agressão a funcionário público',months:20,fine:4812.5},
+{title:'Artigo 19'+' - '+'Falsidade ideológica',months:20,fine:4812.5},
+{title:'Artigo 20'+' - '+'Prevaricação',months:20,fine:4812.5},
+{title:'Artigo 21'+' - '+'Abuso de autoridade',months:20,fine:4812.5},
+{title:'Artigo 22'+' - '+'Falsa comunicação de crime',months:12,fine:4812.5},
+{title:'Artigo 23'+' - '+'Tentativa de suborno',months:38,fine:4812.5},
+{title:'Artigo 24'+' - '+'Uso indevido do sistema de emergência',months:20,fine:4812.5},
+{title:'Artigo 25'+' - '+'Desacato',months:38,fine:24062.5},
+{title:'Artigo 25.1'+' - '+'Desacato (agravante x1)',months:38,fine:4812.5},
+{title:'Artigo 25.2'+' - '+'Desacato (agravante x2)',months:38,fine:4812.5},
+{title:'Artigo 26'+' - '+'Desobediência',months:20,fine:2406.25},
+{title:'Artigo 26.1'+' - '+'Desobediência (agravante x1)',months:20,fine:2406.25},
+{title:'Artigo 26.2'+' - '+'Desobediência (agravante x2)',months:20,fine:2406.25},
+{title:'Artigo 27'+' - '+'Obstrução de justiça',months:30,fine:4812.5},
+{title:'Artigo 28'+' - '+'Obstrução de provas',months:30,fine:4812.5},
+{title:'Artigo 29'+' - '+'Resistência à prisão',months:30,fine:4812.5},
+{title:'Artigo 30'+' - '+'Dano ao patrimônio público',months:20,fine:4812.5},
+{title:'Artigo 31'+' - '+'Atentado ao pudor',months:27,fine:4812.5},
+{title:'Artigo 32'+' - '+'Associação criminosa',months:30,fine:7218.75},
+{title:'Artigo 33'+' - '+'Apologia ao crime',months:20,fine:4812.5},
+{title:'Artigo 34'+' - '+'Roubo de veículo',months:42,fine:9625.0},
+{title:'Artigo 35'+' - '+'Uso de máscara',months:5,fine:2406.25},
+{title:'Artigo 36'+' - '+'Tentativa de fuga',months:35,fine:9625.0},
+{title:'Artigo 37'+' - '+'Posse de arma',months:39,fine:12031.25},
+{title:'Artigo 38'+' - '+'Posse de munição',months:30,fine:12031.25},
+{title:'Artigo 39'+' - '+'Tráfico de drogas (6 unidades ou mais)',months:42,fine:9625.0},
+{title:'Artigo 40'+' - '+'Posse de drogas (6 unidades ou menos)',months:15,fine:7218.75},
+{title:'Artigo 41'+' - '+'Formação de quadrilha',months:36,fine:9625.0},
+{title:'Artigo 42'+' - '+'Uso de equipamentos balísticos',months:20,fine:12500.0},
+{title:'Artigo 43'+' - '+'Placa clonada',months:17,fine:2750.0},
+{title:'Artigo 44'+' - '+'Assalto a caixa eletrônico',months:38,fine:9625.0},
+{title:'Artigo 45'+' - '+'Assalto a registradora',months:42,fine:9625.0},
+{title:'Artigo 46'+' - '+'Assalto a carro-forte',months:42,fine:12500.0},
+{title:'Artigo 47'+' - '+'Porte de itens de uso policial ou itens ilegais',months:32,fine:9625.0},
+{title:'Artigo 48'+' - '+'Posse de dinheiro sujo',months:27,fine:7150.0}
 ],selected=[];
 const money=n=>'$'+Number(n||0).toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:2});
 let now=new Date();now.setMinutes(now.getMinutes()-now.getTimezoneOffset());$('data').value=now.toISOString().slice(0,16);
 function addChip(box,input){let v=$(input).value.trim();if(!v)return;let s=document.createElement('span');s.className='chip';s.append(document.createTextNode(v+' '));let b=document.createElement('button');b.textContent='×';b.onclick=()=>s.remove();s.append(b);$(box).append(s);$(input).value=''}
 function renderCatalog(){let s=$('articleSelect');s.innerHTML='<option value="">Nenhum artigo selecionado</option>';catalog.forEach((a,i)=>{let o=document.createElement('option');o.value=i;o.textContent=`${a.title} (${a.months} meses e ${money(a.fine)})`;s.append(o)})}
-function renderSelected(){let root=$('articleList');root.innerHTML='';selected.forEach((a,i)=>{let row=document.createElement('div');row.className='article';let d=document.createElement('div'),strong=document.createElement('strong');strong.textContent=a.title;d.append(strong);let m=document.createElement('input');m.type='number';m.min='0';m.title='Meses';m.value=a.months;m.oninput=()=>{a.months=+m.value||0;calc()};let f=document.createElement('input');f.type='number';f.min='0';f.step='.01';f.title='Multa';f.value=a.fine;f.oninput=()=>{a.fine=+f.value||0;calc()};let x=document.createElement('button');x.className='remove';x.textContent='×';x.onclick=()=>{selected.splice(i,1);renderSelected();calc()};row.append(d,m,f,x);root.append(row)})}
+function renderSelected(){let root=$('articleList');root.innerHTML='';selected.forEach((a,i)=>{let row=document.createElement('div');row.className='article';let d=document.createElement('div'),strong=document.createElement('strong');strong.textContent=a.title;d.append(strong);let m=document.createElement('input');m.type='number';m.min='0';m.title='Meses';m.placeholder='Meses';m.setAttribute('aria-label','Meses de prisão');m.value=a.months;m.oninput=()=>{a.months=+m.value||0;calc()};let f=document.createElement('input');f.type='number';f.min='0';f.step='.01';f.title='Multa';f.placeholder='Multa';f.setAttribute('aria-label','Valor da multa');f.value=a.fine;f.oninput=()=>{a.fine=+f.value||0;calc()};let x=document.createElement('button');x.className='remove';x.textContent='×';x.onclick=()=>{selected.splice(i,1);renderSelected();calc()};row.append(d,m,f,x);root.append(row)})}
 $('articleSelect').onchange=()=>{let i=$('articleSelect').value;if(i==='')return;let a=catalog[+i];if(!selected.some(x=>x.title===a.title))selected.push({...a});$('articleSelect').value='';renderSelected();calc()};
 function calc(){let m=selected.reduce((s,a)=>s+a.months,0),f=selected.reduce((s,a)=>s+a.fine,0),tr=+$('timeReduction').value,fr=+$('fineReduction').value;m*=1-tr/100;f*=1-fr/100;$('timePct').textContent=tr+'%';$('finePct').textContent=fr+'%';$('timeResult').textContent=m.toLocaleString('pt-BR',{maximumFractionDigits:2})+' meses de prisão pós redução';$('fineResult').textContent=money(f)+' em multas pós redução';$('monthsTotal').textContent=m.toLocaleString('pt-BR',{maximumFractionDigits:2})+' meses';$('fineTotal').textContent=money(f);$('bailTotal').textContent=$('zeroBail').checked?'$0':money(f)}
 $('timeReduction').oninput=calc;$('fineReduction').oninput=calc;$('zeroBail').onchange=calc;
